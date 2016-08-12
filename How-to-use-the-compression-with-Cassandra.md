@@ -6,6 +6,10 @@
     * But needs persistence if there's a lot of timestamps sent during that time or memory is tight
       * Investigate Netty or Chronicle's ByteBuffer enhancements and some sort of lookup table
   * JGroups is used by the EhCache replication (or was - Hazelcast is probably same company these days), this is one option also
+  * One more option could be to use AtomicMap, which allows safe reading (a snapshot)
+    * We however accept rewriting the same timestamp again - replacing the old one, AtomicMap is based on unmutable objects..
+    * Can we verify somehow that if the map changed during reading that we don't delete it?
 * After time series is full (2 hours block time has passed), write the block to the Cassandra (or ditch Cassandra eventually..)
   * This is technically what Facebook's Gorilla uses also, although they use just different memory boundaries
+  * Can we force this in Infinispan to happen on the key owning node?
 * When compacting, look for out-of-order writes and combine them to the compressed series (this can be done later also)
