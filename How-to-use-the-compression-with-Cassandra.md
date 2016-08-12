@@ -14,3 +14,7 @@
   * This is technically what Facebook's Gorilla uses also, although they use just different memory boundaries
   * Can we force this in Infinispan to happen on the key owning node?
 * When compacting, look for out-of-order writes and combine them to the compressed series (this can be done later also)
+  * Also, we could write the series to a final place later if using a method where we don't compress right away
+* One option is to write directly to Cassandra's data table (like these days) and read the rows afterwards.
+  * Data locality must be paid a lot of attention  otherwise the performance will suffer and there's huge amount of data transfers
+    * http://www.planetcassandra.org/blog/data-locality-w-cassandra-how-to-scan-the-local-token-range-of-a-table/
