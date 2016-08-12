@@ -9,6 +9,7 @@
   * One more option could be to use AtomicMap, which allows safe reading (a snapshot)
     * We however accept rewriting the same timestamp again - replacing the old one, AtomicMap is based on unmutable objects..
     * Can we verify somehow that if the map changed during reading that we don't delete it?
+    * Performance? Usually state machines are not enough performant
 * After time series is full (2 hours block time has passed), write the block to the Cassandra (or ditch Cassandra eventually..)
   * This is technically what Facebook's Gorilla uses also, although they use just different memory boundaries
   * Can we force this in Infinispan to happen on the key owning node?
