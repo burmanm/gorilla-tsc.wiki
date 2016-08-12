@@ -1,4 +1,4 @@
-## ## ## Sending inserts to different HWKMETRICS nodes..
+## Sending inserts to different HWKMETRICS nodes..
 
 * Distribute inserts to nodes with the same hashing using Infinispan
   * Each node prosesses the insert and inserts it to the memory mapped file of the compressed series
