@@ -55,6 +55,8 @@
 ### For other types than Gauge
 
 * Create modifications to gorilla compressor to allow long compression also, not just double
+  * This needs to be known in the decompressing.. set a bit in the header? EnumSet?
 * Create Availability -> compression path (enum literal number is the value) -> long compression
   * Although efficient without changes, XOR is unnecessary here as compressing the leadingZeros and trailingZeros takes more space than the whole value would
     * Recommendation: store 0 bit if unchanged, otherwise set bit (1) + 4 bits for the potential values?
+* Need something in the gorilla-tsc to allow only reading the timestamp or only the value. And same for compressing also.
