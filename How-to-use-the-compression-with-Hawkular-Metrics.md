@@ -1,5 +1,5 @@
 ## Sending inserts to different HWKMETRICS nodes..
-
+  version.gorilla.compression
 * Distribute inserts to nodes with the same hashing using Infinispan
   * Each node prosesses the insert and inserts it to the memory mapped file of the compressed series
     * This is to reduce memory usage and try to maximize the amount of stuff kept in the memory for next compaction
@@ -45,8 +45,10 @@
 
 ### Reading path
 
-* Add data_compressed table queries to the DataAccessImpl
-  * Truncate the dates to previous 2 hour block when reading from the compressed table
+* Add c_value column to the data table queries to the DataAccessImpl
+  * Truncate the dates to previous 2 hour block when reading from known compressed time range
+  * Out-of-order writes are correctly processed when doing the sorting in the reading path
+  * And even if compression job dies, the parsing will still be correct
 * Create modifications to findDataPoints in the MetricsServiceImpl
   * Sort each time if descending order for compressed datapoints - or there were out-of-order writes which need to be included
 * Create new Row -> List<DataPoint<Double>> (and same for others) functions with enough filtering information to only get the requested datapoints, or Observable, but we need to read all the points in any case
